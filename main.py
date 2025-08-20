@@ -29,9 +29,14 @@ def main():
         screen.fill("black")
 
         updatable.update(dt)
+        
+        for asteroid in asteroids:
+            if asteroid.collision_detection(player):
+                raise SystemExit("Game Over!")
 
         for object in drawable:
             object.draw(screen)
+
         
         pygame.display.flip()
 
