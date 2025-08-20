@@ -22,7 +22,7 @@ def main():
 
     asteroid_field = AsteroidField()
 
-    
+
     player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
     dt = 0
 
@@ -38,6 +38,10 @@ def main():
         for asteroid in asteroids:
             if asteroid.collision_detection(player):
                 raise SystemExit("Game Over!")
+            for shot in shots:
+                if asteroid.collision_detection(shot):
+                    asteroid.kill()
+                    shot.kill()
 
         for object in drawable:
             object.draw(screen)
