@@ -41,6 +41,22 @@ class Player(CircleShape):
                 self.timer -= dt
             else:
                 self.shoot()
+        
+        # wrap around the x axis of the screen if player moves to the edge
+        if self.position.x < 0:
+            self.position.x = SCREEN_WIDTH
+        
+        if self.position.x > SCREEN_WIDTH:
+            self.position.x = 0
+
+        # wrap around the y axis of the screen if the player moves to the edge
+        if self.position.y < 0:
+            self.position.y = SCREEN_HEIGHT
+        
+        if self.position.y > SCREEN_HEIGHT:
+            self.position.y = 0
+
+
 
     def move(self, dt):
         forward = pygame.Vector2(0, 1).rotate(self.rotation)
